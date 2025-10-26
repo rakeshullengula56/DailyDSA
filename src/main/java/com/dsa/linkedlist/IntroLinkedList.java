@@ -9,7 +9,7 @@ class Node{
     }
 }
 
-public class LinkedList {
+public class IntroLinkedList {
     public static void main(String[] args) {
         Node head=new Node(10);
         head.next=new Node(20);
@@ -18,6 +18,9 @@ public class LinkedList {
         head=insertBegin(head,5);
         head=insertEnd(head,50);
         head=insertPosition(head,45,6);
+        head=DeleteBegin(head);
+        head=DeleteEnd(head);
+        head=DeletePos(head,5);
         printList(head);
     }
 
@@ -35,6 +38,44 @@ public class LinkedList {
         }
         temp.next=head;
         return temp;
+    }
+    public static Node DeleteBegin(Node head){
+
+        if(head==null){
+            return null;
+        }
+        return head.next;
+    }
+
+    public static Node DeleteEnd(Node head){
+
+        if(head==null){
+            return null;
+        }
+        Node curr=head;
+        while(curr.next.next!=null){
+            curr=curr.next;
+        }
+        curr.next=null;
+        return head;
+    }
+    public static Node DeletePos(Node head,int pos){
+        if(pos==1){
+            return null;
+        }
+        int i=1;
+        Node prev=null;
+        Node curr=head;
+        while(i<=pos-1&&curr!=null){
+            prev=curr;
+            curr=curr.next;
+            i++;
+        }
+        if(curr==null){
+            return head;
+        }
+        prev.next=curr.next;
+        return head;
     }
 
     public static Node insertEnd(Node head, int x){
